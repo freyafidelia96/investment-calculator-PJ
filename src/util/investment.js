@@ -13,20 +13,29 @@ export function calculateInvestmentResults({
   const annualData = [];
   let investmentValue = initialInvestment;
   let totalInterest = 0;
+  // keep the original yearly contribution in a separate variable
+  const yearlyContribution = annualInvestment;
+  // track total capital invested (initial plus contributions)
+  let investedCapital = initialInvestment;
 
   for (let i = 0; i < duration; i++) {
     const interestEarnedInYear = investmentValue * (expectedReturn / 100);
     // accumulate totals
     totalInterest += interestEarnedInYear;
 
-    investmentValue += interestEarnedInYear + annualInvestment;
+    // apply interest and contribution to the investment value
+    investmentValue += interestEarnedInYear + yearlyContribution;
+
+    // update invested capital (initial + cumulative contributions)
+    investedCapital += yearlyContribution;
 
     annualData.push({
       year: i + 1, // year identifier
       interest: interestEarnedInYear, // the amount of interest earned in this year
       totalInterest: totalInterest, // cumulative interest earned up to this year
       valueEndOfYear: investmentValue, // investment value at end of year
-      annualInvestment: annualInvestment, // investment added in this year
+      // store the cumulative invested capital in the `annualInvestment` field as requested
+      annualInvestment: investedCapital,
     });
   }
 

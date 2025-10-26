@@ -1,16 +1,11 @@
-export default function UserInput({ userInput, onUpdateInput }) {
+export default function UserInput({ userInput, onChangeInput }) {
+  // presentational: delegate input changes to parent via onChangeInput
   function handleInputChange(event) {
-    const { name, value } = event.target;
-
-    onUpdateInput((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    console.log({ ...userInput, [name]: value });
+    if (typeof onChangeInput === "function") onChangeInput(event);
   }
 
   return (
-    <div id="user-input">
+    <section id="user-input">
       <div className="input-group">
         <div>
           <label htmlFor="initial-investment">Initial Investment:</label>
@@ -19,6 +14,7 @@ export default function UserInput({ userInput, onUpdateInput }) {
             name="initialInvestment"
             value={userInput.initialInvestment}
             onChange={handleInputChange}
+            required
           />
         </div>
         <div>
@@ -28,6 +24,7 @@ export default function UserInput({ userInput, onUpdateInput }) {
             name="annualInvestment"
             value={userInput.annualInvestment}
             onChange={handleInputChange}
+            required
           />
         </div>
       </div>
@@ -39,6 +36,7 @@ export default function UserInput({ userInput, onUpdateInput }) {
             name="expectedReturn"
             value={userInput.expectedReturn}
             onChange={handleInputChange}
+            required
           />
         </div>
         <div>
@@ -48,9 +46,10 @@ export default function UserInput({ userInput, onUpdateInput }) {
             name="duration"
             value={userInput.duration}
             onChange={handleInputChange}
+            required
           />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
